@@ -38,7 +38,19 @@
     font-size: 65px;
 }
 
+h1 {
+    color: #104F49;
+    -webkit-text-stroke: 3px #6DABA6;
+    font-size: 75px;
+    text-align: center;
+}
+
 /* BACKGROUND */
 body {
     background-color: black;
+}
+
+/* HOME SCREEN */
+.home-screen {
+    display: none;
 }
