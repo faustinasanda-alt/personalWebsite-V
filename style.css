@@ -27,10 +27,18 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    margin-top: 55px;
 }
 
 /* TEXT */
 #opening-h1 {
     font-family: "Emilys Candy", cursive, system-ui;
     color: #104F49;
+    -webkit-text-stroke: 0.5px #6DABA6;
+    font-size: 65px;
+}
+
+/* BACKGROUND */
+body {
+    background-color: black;
 }
