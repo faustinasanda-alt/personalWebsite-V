@@ -40,9 +40,10 @@
 
 h1 {
     color: #104F49;
-    -webkit-text-stroke: 3px #6DABA6;
-    font-size: 75px;
+    -webkit-text-stroke: 0.5px #6DABA6;
+    font-size: 90px;
     text-align: center;
+    font-family: "Emilys Candy", cursive, system-ui;;
 }
 
 /* BACKGROUND */
@@ -53,4 +54,34 @@ body {
 /* HOME SCREEN */
 .home-screen {
     display: none;
+}
+
+.homeBtn-flexbox {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-content: center;
+    width: 600px;
+    margin: 0 auto;
+}
+
+/* HOMESCREEN BUTTONS */
+.home-buttons {
+    width: 250px;
+    height: 150px;
+    color: #104F49;
+    background-color: black;
+    font-size: 45px;
+    font-family: "Emilys Candy", cursive, system-ui;
+    -webkit-text-stroke: 2px #6DABA6;
+    border: 3px groove #6DABA6;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out 0s;
+}
+
+.home-buttons:hover {
+    width: 255px;
+    height: 155px;
+    background-color: #0F2422;
 }
