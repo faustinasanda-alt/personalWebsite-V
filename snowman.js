@@ -27,6 +27,7 @@ const snowball1 = add([
     stay()
 ]);
 
+// Hides the snowball to start
 snowball1.hidden = true;
 
 const snowBG = add([
