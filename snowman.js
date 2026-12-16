@@ -17,7 +17,7 @@ let snowBall1Size = 10;
 let snowBall2Size = 10;
 let snowBall3Size = 10;
 
-// Objects
+// Starting objects
 const snowball1 = add([
     circle(10),
     pos(200, 350),
@@ -29,10 +29,6 @@ const snowball1 = add([
     stay()
 ]);
 
-
-// Hides the snowball to start
-snowball1.hidden = true;
-
 const snowBG = add([
     rect(400, 65),
     pos(0, 335),
@@ -40,6 +36,45 @@ const snowBG = add([
     z(1),
     stay()
 ]);
+
+// Hides the snowball to start
+snowball1.hidden = true;
+
+// Scene 1
+scene("beforeSnowClicked", () => {
+    const snow = add([
+    rect(400, 65),
+    pos(0, 335),
+    color(rgb(235, 237, 221)),
+    area(),
+    z(2)
+])
+const text1 = add([
+    text("Click the snow to make a snowball!", {
+        size: 17
+    }),
+    pos(15, 25)
+])
+    if(!isSnowClicked) {
+        snow.onMousePress(() => {
+            isSnowClicked = true;
+            if(snow.isHovering()) {
+                isDraggingSnowball = true;
+                snowball1.hidden = false;
+                go("afterSnowClicked")
+            }
+        })
+    }
+
+    onUpdate(() => {
+if(isDraggingSnowball) {
+    snowball1.pos = mousePos();
+}
+})
+onMouseRelease(() => {
+    isDraggingSnowball = false;
+})
+});
 
 // Scene 2
 scene("afterSnowClicked", () => {
@@ -59,24 +94,19 @@ scene("afterSnowClicked", () => {
                 isDraggingSnowball = true;
             }
         }) 
-    } 
-    ) 
+    })
     onMouseRelease(() => {
     isDraggingSnowball = false;
 })
-
 snowball1.onKeyDown("space", () => {
     snowBall1Size = snowBall1Size + 0.2;
 })
-
 onUpdate(() => {
     snowball1.radius = snowBall1Size;
 })
-
 snowball1.onKeyRelease("space", () => {
     go("dragSnowball")
 })
-
 });
 
 // Scene 3
@@ -87,7 +117,6 @@ scene("dragSnowball", () => {
         }),
         pos(15, 25)
     ])
-
     onUpdate(() => {
         if(isDraggingSnowball) {
             snowball1.pos = mousePos();
@@ -105,10 +134,7 @@ scene("dragSnowball", () => {
 onKeyPress("c", () => {
     go("nextSnowball")
 })
-
-
 });
-
 
 // Scene 4
 scene("nextSnowball", () => {
@@ -118,11 +144,9 @@ scene("nextSnowball", () => {
         }),
         pos(15, 25)
     ])
-
     wait(2, () => {
         go("secondSnowball")
     })
-
 });
 
 // Scene 5
@@ -133,7 +157,6 @@ scene("nextSnowball", () => {
         }),
         pos(15, 25)
     ])
-
     const snow = add([
     rect(400, 65),
     pos(0, 335),
@@ -164,8 +187,6 @@ if(!isSnowClicked) {
             }
         })
     }
-
-
     onUpdate(() => {
 if(isDraggingSnowball) {
     snowball2.pos = mousePos();
@@ -184,8 +205,6 @@ onMouseRelease(() => {
         }),
         pos(15, 25)
     ])
-
-
     onUpdate(() => {
         if(isDraggingSnowball) {
             snowball2.pos = mousePos();
@@ -200,19 +219,15 @@ onMouseRelease(() => {
     onMouseRelease(() => {
     isDraggingSnowball = false;
 })
-
 snowball2.onKeyDown("space", () => {
     snowBall2Size = snowBall2Size + 0.2;
 })
-
 onUpdate(() => {
     snowball2.radius = snowBall2Size;
 })
-
 snowball2.onKeyRelease("space", () => {
     go("dragSnowball2", snowball2)
 })
-
 });
 
 // Scene 7
@@ -223,7 +238,6 @@ scene("dragSnowball2", (snowball2) => {
         }),
         pos(15, 25)
     ])
-
     onUpdate(() => {
         if(isDraggingSnowball) {
             snowball2.pos = mousePos();
@@ -237,7 +251,6 @@ scene("dragSnowball2", (snowball2) => {
     onMouseRelease(() => {
     isDraggingSnowball = false;
 })
-
 onKeyPress("c", () => {
     go("nextSnowball2")
 })
@@ -251,7 +264,6 @@ scene("nextSnowball2", () => {
         }),
         pos(15, 25)
     ])
-
     wait(2, () => {
         go("thirdSnowball")
     })
@@ -295,7 +307,6 @@ if(!isSnowClicked) {
             }
         })
     }
-
     onUpdate(() => {
 if(isDraggingSnowball) {
     snowball3.pos = mousePos();
@@ -314,7 +325,6 @@ scene("afterSnowClicked3", (snowball3) => {
         }),
         pos(15, 25)
     ])
-
     onUpdate(() => {
         if(isDraggingSnowball) {
             snowball3.pos = mousePos();
@@ -325,19 +335,15 @@ scene("afterSnowClicked3", (snowball3) => {
             }
         }) 
     })
-     
     onMouseRelease(() => {
     isDraggingSnowball = false;
 })
-
 snowball3.onKeyDown("space", () => {
     snowBall3Size = snowBall3Size + 0.2;
 })
-
 onUpdate(() => {
     snowball3.radius = snowBall3Size;
 })
-
 snowball3.onKeyRelease("space", () => {
     go("dragSnowball3", snowball3)
 })
@@ -351,7 +357,6 @@ scene("dragSnowball3", (snowball3) => {
         }),
         pos(15, 25)
     ])
-
     onUpdate(() => {
         if(isDraggingSnowball) {
             snowball3.pos = mousePos();
@@ -368,42 +373,6 @@ scene("dragSnowball3", (snowball3) => {
 
 onKeyPress("c", () => {
     go("")
-})
-});
-
-// Scene 1
-scene("beforeSnowClicked", () => {
-    const snow = add([
-    rect(400, 65),
-    pos(0, 335),
-    color(rgb(235, 237, 221)),
-    area(),
-    z(2)
-])
-const text1 = add([
-    text("Click the snow to make a snowball!", {
-        size: 17
-    }),
-    pos(15, 25)
-])
-    if(!isSnowClicked) {
-        snow.onMousePress(() => {
-            isSnowClicked = true;
-            if(snow.isHovering()) {
-                isDraggingSnowball = true;
-                snowball1.hidden = false;
-                go("afterSnowClicked")
-            }
-        })
-    }
-
-    onUpdate(() => {
-if(isDraggingSnowball) {
-    snowball1.pos = mousePos();
-}
-})
-onMouseRelease(() => {
-    isDraggingSnowball = false;
 })
 });
 
