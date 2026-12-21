@@ -11,7 +11,6 @@ kaplay({
 
 // Variables
 let isDraggingSnowball = false;
-let isDraggingSnowball2 = false;
 let isSnowClicked = false;
 let snowBall1Size = 10;
 let snowBall2Size = 10;
@@ -36,6 +35,7 @@ const snowBG = add([
     z(1),
     stay()
 ]);
+
 
 // Hides the snowball to start
 snowball1.hidden = true;
@@ -139,7 +139,7 @@ onKeyPress("c", () => {
 // Scene 4
 scene("nextSnowball", () => {
     const text4 = add([
-        text("Great! Now its time to make\n another snowball!", {
+        text("Great! Now its time to make\nanother snowball!", {
             size: 17
         }),
         pos(15, 25)
@@ -372,8 +372,38 @@ scene("dragSnowball3", (snowball3) => {
 })
 
 onKeyPress("c", () => {
-    go("")
+    go("decorateSnowman")
 })
+});
+
+// Loads sprites
+loadSprite("carrot", "carrot-solid-full.png");
+loadSprite("stick1", "stick1.png");
+loadSprite("stick2", "stick2.png");
+loadSprite("scarf", "scarf.png");
+
+// Scene 12
+scene("decorateSnowman", () => {
+    const carrot = add([
+    sprite("carrot"),
+    pos(15, 100),
+    z(10)
+    ])
+    const stick1 = add([
+        sprite("stick1"),
+        pos(15, 160),
+        z(10)
+    ])
+    const stick2 = add([
+        sprite("stick2"),
+        pos(15, 240),
+        z(10)
+    ])
+    const scarf = add([
+        sprite("scarf"),
+        pos(15, 300),
+        z(10)
+    ])
 });
 
 // starts the first scene
