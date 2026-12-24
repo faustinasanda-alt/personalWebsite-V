@@ -15,6 +15,10 @@ let isSnowClicked = false;
 let snowBall1Size = 10;
 let snowBall2Size = 10;
 let snowBall3Size = 10;
+let isDraggingCarrot = false;
+let isDraggingStick1 = false;
+let isDraggingStick2 = false;
+let isDraggingScarf = false;
 
 // Starting objects
 const snowball1 = add([
@@ -377,7 +381,7 @@ onKeyPress("c", () => {
 });
 
 // Loads sprites
-loadSprite("carrot", "carrot-solid-full.png");
+loadSprite("carrot", "carrot.png");
 loadSprite("stick1", "stick1.png");
 loadSprite("stick2", "stick2.png");
 loadSprite("scarf", "scarf.png");
@@ -387,24 +391,89 @@ scene("decorateSnowman", () => {
     const carrot = add([
     sprite("carrot"),
     pos(15, 100),
-    z(10)
+    z(10),
+    area(),
+    anchor("center")
     ])
     const stick1 = add([
         sprite("stick1"),
         pos(15, 160),
-        z(10)
+        z(10),
+        area(),
+        anchor("center")
     ])
     const stick2 = add([
         sprite("stick2"),
         pos(15, 240),
-        z(10)
+        z(10),
+        area(),
+        anchor("center")
     ])
     const scarf = add([
         sprite("scarf"),
         pos(15, 300),
-        z(10)
+        z(10),
+        area(),
+        anchor("center")
     ])
+
+    onUpdate(() => {
+        if(isDraggingCarrot) {
+            carrot.pos = mousePos();
+        }
+        carrot.onMousePress(() => {
+            if(carrot.isHovering()) {
+                isDraggingCarrot = true;
+            }
+        }) 
+    })
+    onMouseRelease(() => {
+    isDraggingCarrot = false;
+})
+
+onUpdate(() => {
+        if(isDraggingStick1) {
+            stick1.pos = mousePos();
+        }
+        stick1.onMousePress(() => {
+            if(stick1.isHovering()) {
+                isDraggingStick1 = true;
+            }
+        }) 
+    })
+    onMouseRelease(() => {
+    isDraggingStick1 = false;
+})
+
+onUpdate(() => {
+        if(isDraggingStick2) {
+            stick2.pos = mousePos();
+        }
+        stick2.onMousePress(() => {
+            if(stick2.isHovering()) {
+                isDraggingStick2 = true;
+            }
+        }) 
+    })
+    onMouseRelease(() => {
+    isDraggingStick2 = false;
+})
+
+onUpdate(() => {
+        if(isDraggingScarf) {
+            scarf.pos = mousePos();
+        }
+        scarf.onMousePress(() => {
+            if(scarf.isHovering()) {
+                isDraggingScarf = true;
+            }
+        }) 
+    })
+    onMouseRelease(() => {
+    isDraggingScarf = false;
+})
 });
+
 
 // starts the first scene
 go("beforeSnowClicked");

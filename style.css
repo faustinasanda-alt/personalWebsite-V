@@ -86,3 +86,38 @@ body {
     padding: 30px 23px;
     background-color: #0F2422;
 }
+
+/* SNOWMAN GAME */
+canvas {
+    display: block;
+}
+
+/* LINKS/NAV BAR */
+#credit-link {
+    text-decoration: underline;
+    color: #104F49;
+     -webkit-text-stroke: 0.2px #6DABA6;
+}
+
+#credit-link:hover {
+    color: #6DABA6;
+}
+
+.nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.nav-text {
+    text-decoration: none;
+    font-size: 25px;
+    color: #104F49;
+     -webkit-text-stroke: 1px #6DABA6;
+}
+
+.nav-text:hover {
+    color: #6DABA6;
+}
