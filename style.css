@@ -92,6 +92,13 @@ canvas {
     display: block;
 }
 
+.snowman-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
 /* LINKS/NAV BAR */
 #credit-link {
     text-decoration: underline;

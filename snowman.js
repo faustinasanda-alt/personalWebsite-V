@@ -19,6 +19,7 @@ let isDraggingCarrot = false;
 let isDraggingStick1 = false;
 let isDraggingStick2 = false;
 let isDraggingScarf = false;
+let isDraggingEyes = false;
 
 // Starting objects
 const snowball1 = add([
@@ -385,6 +386,7 @@ loadSprite("carrot", "carrot.png");
 loadSprite("stick1", "stick1.png");
 loadSprite("stick2", "stick2.png");
 loadSprite("scarf", "scarf.png");
+loadSprite("eyes", "eyes.png");
 
 // Scene 12
 scene("decorateSnowman", () => {
@@ -393,28 +395,47 @@ scene("decorateSnowman", () => {
     pos(15, 100),
     z(10),
     area(),
-    anchor("center")
+    anchor("center"),
+    stay()
     ])
     const stick1 = add([
         sprite("stick1"),
         pos(15, 160),
         z(10),
         area(),
-        anchor("center")
+        anchor("center"),
+        stay()
     ])
     const stick2 = add([
         sprite("stick2"),
         pos(15, 240),
         z(10),
         area(),
-        anchor("center")
+        anchor("center"),
+        stay()
     ])
     const scarf = add([
         sprite("scarf"),
         pos(15, 300),
         z(10),
         area(),
-        anchor("center")
+        anchor("center"),
+        stay()
+    ])
+    const eyes = add([
+        sprite("eyes"),
+        pos(15, 365),
+        z(10),
+        area(),
+        anchor("center"),
+        stay()
+    ])
+
+    const text12 = add([
+        text("Drag the pieces around to decorate\nyour snowman.\nOnce finished, press 'C'", {
+            size: 17
+        }),
+        pos(15, 25)
     ])
 
     onUpdate(() => {
@@ -472,8 +493,35 @@ onUpdate(() => {
     onMouseRelease(() => {
     isDraggingScarf = false;
 })
+
+onUpdate(() => {
+        if(isDraggingEyes) {
+            eyes.pos = mousePos();
+        }
+        eyes.onMousePress(() => {
+            if(eyes.isHovering()) {
+                isDraggingEyes = true;
+            }
+        }) 
+    })
+    onMouseRelease(() => {
+    isDraggingEyes = false;
+})
+
+onKeyPress("c", () => {
+    go("done")
+})
 });
 
+// Scene 13
+scene("done", () => {
+    const text13= add([
+        text("Yay! You're now finished with your\nsnowman! Hope you enjoyed building\na snowman <3", {
+            size: 17
+        }),
+        pos(15, 25)
+    ])
+});
 
 // starts the first scene
 go("beforeSnowClicked");
